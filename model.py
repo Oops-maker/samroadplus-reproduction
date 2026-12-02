@@ -17,7 +17,7 @@ import wandb
 import pprint
 import torchvision
 import numpy as np
-import vitdet
+# import vitdet
 
 
 def find_highest_mask_point(x, y, mask, device='cuda'):

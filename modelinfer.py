@@ -16,7 +16,7 @@ import numpy as np
 import wandb
 import pprint
 import torchvision
-import vitdet
+# import vitdet
 
 
 class BilinearSampler(nn.Module):

@@ -225,7 +225,7 @@ if __name__ == "__main__":
 
     if config.DATASET == 'cityscale':
         _, _, test_img_indices = cityscale_data_partition()
-        rgb_pattern = '../region_{}_sat.png'
+        rgb_pattern = './cityscale/20cities/20cities/region_{}_sat.png'
 
     elif config.DATASET == 'globalscale_outdomain':
         _, _, _,test_img_indices = globalscale_data_partition()   

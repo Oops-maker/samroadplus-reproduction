@@ -10,6 +10,7 @@ import pickle
 import os
 import addict
 import json
+from pathlib import Path
 
 def read_rgb_img(path):
     bgr = cv2.imread(path)
@@ -251,10 +252,17 @@ class SatMapDataset(Dataset):
             self.IMAGE_SIZE = 2048
             # TODO: SAMPLE_MARGIN here is for training, the one in config is for inference
             self.SAMPLE_MARGIN = 64
-            rgb_pattern = '../region_{}_sat.png'
-            keypoint_mask_pattern = '../keypoint_mask_{}.png'
-            road_mask_pattern = '../road_mask_{}.png'
-            gt_graph_pattern = '../region_{}_refine_gt_graph.p'
+            repo_dir = Path(__file__).resolve().parent
+            raw_dir = repo_dir / "cityscale" / "20cities" / "20cities"
+            mask_dir = repo_dir / "processed"
+            rgb_pattern = str(raw_dir / "region_{}_sat.png")
+            gt_graph_pattern = str(raw_dir / "region_{}_refine_gt_graph.p")
+            keypoint_mask_pattern = str(mask_dir / "keypoint_mask_{}.png")
+            road_mask_pattern = str(mask_dir / "road_mask_{}.png")
+            # rgb_pattern = '../region_{}_sat.png'
+            # keypoint_mask_pattern = '../keypoint_mask_{}.png'
+            # road_mask_pattern = '../road_mask_{}.png'
+            # gt_graph_pattern = '../region_{}_refine_gt_graph.p'
 
             train, val, test = cityscale_data_partition()
         
@@ -266,10 +274,18 @@ class SatMapDataset(Dataset):
             self.IMAGE_SIZE = 2048
             # TODO: SAMPLE_MARGIN here is for training, the one in config is for inference
             self.SAMPLE_MARGIN = 64
-            rgb_pattern = '../region_{}_sat.png'
-            keypoint_mask_pattern = '../keypoint_mask_{}.png'
-            road_mask_pattern = '../road_mask_{}.png'
-            gt_graph_pattern = '../region_{}_refine_gt_graph.p'
+            repo_dir = Path(__file__).resolve().parent
+            raw_dir = repo_dir / "Global-Scale" / "train"
+            mask_dir = repo_dir / "processed"
+
+            rgb_pattern = str(raw_dir / "region_{}_sat.png")
+            gt_graph_pattern = str(raw_dir / "region_{}_refine_gt_graph.p")
+            keypoint_mask_pattern = str(mask_dir / "keypoint_mask_{}.png")
+            road_mask_pattern = str(mask_dir / "road_mask_{}.png")
+            # rgb_pattern = '../region_{}_sat.png'
+            # keypoint_mask_pattern = '../keypoint_mask_{}.png'
+            # road_mask_pattern = '../road_mask_{}.png'
+            # gt_graph_pattern = '../region_{}_refine_gt_graph.p'
 
             train, val, test, test_out = globalscale_data_partition()
             
@@ -344,6 +360,9 @@ class SatMapDataset(Dataset):
                 num_patches_per_image = max(1, int(self.IMAGE_SIZE / self.config.PATCH_SIZE)) ** 2
                 return len(self.trainnum) * num_patches_per_image             
             elif self.config.DATASET == 'spacenet':               
+                num_patches_per_image = max(1, int(self.IMAGE_SIZE / self.config.PATCH_SIZE)) ** 2
+                return len(self.trainnum) * num_patches_per_image
+            elif self.config.DATASET == 'globalscale':
                 num_patches_per_image = max(1, int(self.IMAGE_SIZE / self.config.PATCH_SIZE)) ** 2
                 return len(self.trainnum) * num_patches_per_image
         else:

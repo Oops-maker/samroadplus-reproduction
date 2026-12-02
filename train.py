@@ -12,7 +12,7 @@ from lightning.pytorch.callbacks import ModelCheckpoint
 from pytorch_lightning.loggers import WandbLogger
 from lightning.pytorch.callbacks import LearningRateMonitor
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = ''
+# os.environ['CUDA_VISIBLE_DEVICES'] = ''
 
 parser = ArgumentParser()
 parser.add_argument(
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     # start a new wandb run to track this script
     wandb.init(
         # set the wandb project where this run will be logged
-        project="",
+        project="2026_12_1_SAMROAD++_Reproduction",
         # track hyperparameters and run metadata
         config=config,
         # disable wandb if debugging

@@ -77,14 +77,14 @@ def draw_line_segments_on_image(size, line_segments, width):
 
 create_directory(output_dir, delete=True)
 
-for tile_index in range(3572):
+for tile_index in range(3338):
     print(f'Processing cityscale tile {tile_index}.')
     vertices = []
     edges = []
     vertex_flag = True
 
     # Load GT Graph
-    gt_graph = pickle.load(open(f"../region_{tile_index}_refine_gt_graph.p", 'rb'))
+    gt_graph = pickle.load(open(f"../Global-Scale/train/region_{tile_index}_refine_gt_graph.p", 'rb'))
     graph = nx.Graph()  # undirected
     for n, neis in gt_graph.items():
         for nei in neis:
