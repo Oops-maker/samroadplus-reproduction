@@ -1,0 +1,74 @@
+# 一、SAMRoad++ 的 WildRoad 复现实验参数（含两个模型共用的参数）
+
+# 数据集、模型和运行模式
+DATASET: 'wildroad'
+MODEL_NAME: 'SAMRoadplus' # MaGRoad, SAMRoadplus
+INFER: 'train' #[infer, train] # reproduce samroadplus on wild_road dataset
+# This parameter is used only by the samroadplus model because the Node-guided resampling strategy is only applied during training and is not used during inference.
+# Refer to the source files `samroadplus/modelinfer.py` and `samroadplus/model.py` for details, as there are two versions of toponet in the source code.
+TOPONET_VERSION: 'normal' # no_tgt_features, no_offset, no_features, normal
+
+# SAM 编码器、预训练权重和解码器
+# IN1k + MAE only
+NO_SAM: False
+SAM_VERSION: 'vit_b'
+SAM_CKPT_PATH: 'sam_ckpts/sam_vit_b_01ec64.pth'
+FREEZE_ENCODER: False
+ENCODER_LR_FACTOR: 0.1
+ENCODER_LORA: False
+USE_SAM_DECODER: False
+
+# 训练批次、优化和损失
+PATCH_SIZE: 1024
+BATCH_SIZE: 4
+DATA_WORKER_NUM: 8
+TRAIN_EPOCHS: 25
+BASE_LR: 0.001
+FOCAL_LOSS: False
+
+# 图采样与邻域查询（距离和半径以像素计）
+TOPO_SAMPLE_NUM: 256
+SAMPLE_MARGIN: 0
+USE_FAST_NMS: False # [True, False] this parameter is used in training and inference
+ROAD_NMS_RADIUS: 50
+NEIGHBOR_RADIUS: 200
+MAX_NEIGHBOR_QUERIES: 16
+
+# 生成采样缓存时使用的参数
+SUBDIVIDE_RESOLUTION: 20
+INTERESTING_RADIUS: 100
+INTR_SAMPLE_WEIGHT: 2.0
+
+# 推理分块、路口抑制半径与判定阈值
+INFER_BATCH_SIZE: 8
+INFER_PATCHES_PER_EDGE: 16
+ITSC_NMS_RADIUS: 50
+ITSC_THRESHOLD: 0.133
+ROAD_THRESHOLD: 0.839
+TOPO_THRESHOLD: 0.373
+
+# 原配置中的阈值记录
+# ======= topo ======
+# Best threshold 0.373291, P=0.984446 R=0.985454 F1=0.984950
+# ========kp==========
+# Best threshold (uint8) = 34, float=0.133333, P=0.291688 R=0.493076 F1=0.366541
+# ======road mask=======
+# Best threshold (uint8) = 214, float=0.839216, P=0.757051 R=0.804214 F1=0.779920
+
+# 二、MaGRoad / WildRoad 适配实现引入的参数（按各项说明处理）
+# TOPONET: 'maGTopoNet' # transformer, maGTopoNet
+# NUM_INTERPOLATIONS: 32
+# USE_POINT_FEATURES: False
+# USE_EDGE_BIAS: True
+# USE_GEOMETRIC_FEATURES: True
+# USE_PATH_FEATURES: True
+# POOL_KERNEL_SIZES: [3, 9, 15] # [ # [1, 7, 13]
+# ANGLE_SIGMA: 0.523598775598 # pi/6 0.523598775598 # pi/4 0.7853981633974483
+# LAMBDA_TURN: 0.4
+# LAMBDA_COMPETE: 0.2 # 0.1
+
+# WildRoad 适配版的两个模型都会读取此项；复现原版 SAMRoad++ 的掩膜 BCE 时请注释，缺省为 1.0。
+# BCE_POS_WEIGHT: 10.0
+
+# WildRoad 数据加载器必填：原版 SAMRoad++ 的节点坐标采样对应 0.0，WildRoad 参考配置使用 3.0。
+NOISE_SCALE: 3.0
